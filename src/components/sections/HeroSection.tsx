@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 
 import { fadeUp, staggerContainer } from '../../lib/animations'
+import logo from '../../assets/logo1.png'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 
@@ -122,7 +123,7 @@ export function HeroSection() {
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="mt-8 text-[clamp(3.5rem,5.3vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.055em] text-white"
+            className="mt-8 text-[clamp(2.75rem,13vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.055em] text-white sm:text-[clamp(3.25rem,6vw,4.4rem)]"
           >
             Check Before
             <span className="mt-3 block bg-gradient-to-r from-[#67E8F9] via-[#3B82F6] to-[#1D4ED8] bg-clip-text text-transparent">
@@ -140,9 +141,9 @@ export function HeroSection() {
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
             <Button
               href="#download"
-              className="min-h-14 gap-4 rounded-xl px-6 text-lg shadow-[0_0_38px_rgba(37,99,235,0.5)]"
+              className="min-h-14 gap-4 rounded-xl px-6 text-lg shadow-[0_0_38px_rgba(250,204,21,0.32)]"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-white text-[#2563EB]">
+              <span className="flex size-8 items-center justify-center rounded-full bg-black text-[#FACC15]">
                 <Download aria-hidden="true" size={18} />
               </span>
               Download SafeGoer
@@ -175,7 +176,7 @@ export function HeroSection() {
                   </span>
                 ),
               )}
-              <span className="-ml-1 rounded-full bg-[#1463FF] px-4 py-2.5 text-base font-bold shadow-[0_0_26px_rgba(37,99,235,0.45)]">
+              <span className="-ml-1 rounded-full bg-[#FACC15] px-4 py-2.5 text-base font-bold text-black shadow-[0_0_26px_rgba(250,204,21,0.32)]">
                 25K+
               </span>
             </div>
@@ -228,10 +229,10 @@ export function HeroSection() {
 
                 <div className="mt-4 flex items-center justify-between">
                   <div className="flex items-center gap-2 text-base font-bold">
-                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#1D4ED8] text-white">
-                      <ShieldCheck aria-hidden="true" size={16} />
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-black p-0.5">
+                      <img src={logo} alt="" className="size-full object-contain" />
                     </span>
-                    Safe<span className="text-[#2F7CFF]">Goer</span>
+                    Safe<span className="text-[#FACC15]">Goer</span>
                   </div>
                   <span className="text-xl leading-none">≡</span>
                 </div>
@@ -250,7 +251,7 @@ export function HeroSection() {
                   </span>
                 </div>
 
-                <button className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#1463FF] text-sm font-semibold text-white shadow-[0_0_28px_rgba(37,99,235,0.45)]">
+                <button className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#FACC15] text-sm font-bold text-black shadow-[0_0_28px_rgba(250,204,21,0.32)]">
                   <ShieldCheck aria-hidden="true" size={16} />
                   Analyze Now
                 </button>

@@ -206,7 +206,7 @@ export function FAQSection() {
                 <div className="absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_70%_50%,rgba(37,99,235,0.24),transparent_62%)]" />
                 <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-4">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-[#1463FF] shadow-[0_0_28px_rgba(37,99,235,0.45)]">
+                    <span className="grid size-12 place-items-center rounded-2xl bg-[#FACC15] text-black shadow-[0_0_28px_rgba(250,204,21,0.28)]">
                       <Mail size={24} />
                     </span>
                     <span>

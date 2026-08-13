@@ -1,12 +1,12 @@
 import type { LucideIcon } from 'lucide-react'
 
-import { ArrowLeft, BookOpen, CalendarDays, Clock, FileCheck, ShieldCheck, Tag } from 'lucide-react'
+import { ArrowLeft, BookOpen, CalendarDays, Clock, DatabaseZap, FileCheck, ShieldCheck, Tag } from 'lucide-react'
 
 import blogPosts from '../../data/safegoer_100_blog_dataset.json'
 import { handleInternalNavigation } from '../../lib/navigation'
 import { Container } from '../ui/Container'
 
-type PageKind = 'privacy' | 'terms' | 'blog'
+type PageKind = 'privacy' | 'terms' | 'deleteData' | 'blog'
 
 const pages: Record<
   PageKind,
@@ -20,49 +20,97 @@ const pages: Record<
 > = {
   privacy: {
     eyebrow: 'Privacy Policy',
-    title: 'Your safety data should stay yours.',
-    body: 'SafeGoer is designed around privacy-first scam checking, clear safety guidance, and minimal data exposure.',
+    title: 'Privacy Policy',
+    body: 'This Privacy Policy explains how SafeGoer handles information when users browse the website or use scam-checking features.',
     icon: ShieldCheck,
     sections: [
       {
-        title: 'What We Check',
-        body: 'SafeGoer may analyze links, messages, emails, QR content, domain signals, redirect behavior, and certificate status to provide a safety score.',
+        title: '1. Information We May Collect',
+        body: 'SafeGoer may collect basic usage information such as pages visited, device type, browser type, approximate location, and interactions with website features. If you submit a link, message, email text, or QR code for analysis, that content may be processed to provide a safety result.',
       },
       {
-        title: 'How We Treat Data',
-        body: 'The product experience is designed to avoid unnecessary storage of personal scan content. Any future analytics should be aggregated and used only to improve protection quality.',
+        title: '2. How We Use Information',
+        body: 'We use information to provide scam detection, generate risk scores, improve website performance, understand common scam patterns, prevent abuse, and respond to support requests.',
       },
       {
-        title: 'Your Control',
-        body: 'Users should be able to review safety results, understand why a score was shown, and contact support for privacy questions.',
+        title: '3. Scam Check Content',
+        body: 'Submitted content may be analyzed for URL reputation, SSL status, redirect behavior, phishing indicators, suspicious wording, and other safety signals. SafeGoer should avoid storing personal content longer than necessary for safety analysis and service improvement.',
       },
       {
-        title: 'Dummy Launch Note',
-        body: 'This page currently uses placeholder policy content. Replace it with final legal copy before publishing the production website.',
+        title: '4. Sharing of Information',
+        body: 'SafeGoer does not sell personal information. Information may be shared only with trusted service providers, security tools, or legal authorities when required to operate the service, protect users, or comply with applicable law.',
+      },
+      {
+        title: '5. Cookies and Analytics',
+        body: 'The website may use cookies or similar technologies to remember preferences, measure traffic, improve user experience, and understand how visitors use SafeGoer.',
+      },
+      {
+        title: '6. Data Security',
+        body: 'We aim to use reasonable technical and organizational safeguards to protect information. No online service can guarantee complete security, so users should avoid submitting unnecessary sensitive data.',
+      },
+      {
+        title: '7. Contact',
+        body: 'For privacy questions, contact SafeGoer support at support@safegoer.com.',
       },
     ],
   },
   terms: {
     eyebrow: 'Terms & Conditions',
-    title: 'Simple rules for safer scam checking.',
-    body: 'These starter terms explain how SafeGoer should be used as a safety companion, not a guarantee against every threat.',
+    title: 'Terms & Conditions',
+    body: 'These Terms & Conditions describe the basic rules for using the SafeGoer website and scam-safety features.',
     icon: FileCheck,
     sections: [
       {
-        title: 'Acceptable Use',
-        body: 'Use SafeGoer to check suspicious content, learn about scams, and make safer decisions. Do not use the service to test, distribute, or improve harmful content.',
+        title: '1. Acceptance of Terms',
+        body: 'By accessing or using SafeGoer, you agree to these Terms & Conditions. If you do not agree, please do not use the website or related services.',
       },
       {
-        title: 'Risk Scores',
-        body: 'Safety scores are guidance based on available signals. No scanner can detect every threat, so users should still use caution with sensitive information and payments.',
+        title: '2. Purpose of SafeGoer',
+        body: 'SafeGoer helps users check suspicious links, messages, emails, QR codes, and scam patterns. The service is designed to provide safety guidance and educational information.',
       },
       {
-        title: 'Support',
-        body: 'For account, safety, or policy questions, contact support@safegoer.com. Final legal terms can be expanded before launch.',
+        title: '3. No Guarantee',
+        body: 'Risk scores and recommendations are based on available signals and may not detect every scam or threat. Users should still verify information independently and use caution before sharing personal information, making payments, or opening unknown links.',
       },
       {
-        title: 'Dummy Launch Note',
-        body: 'These terms are sample content for design and navigation setup. Final terms should be reviewed before launch.',
+        title: '4. Acceptable Use',
+        body: 'You agree not to misuse SafeGoer, attempt to disrupt the service, upload harmful content, reverse engineer security features, or use the service to create, test, distribute, or improve scams.',
+      },
+      {
+        title: '5. User Responsibility',
+        body: 'You are responsible for the content you submit and the decisions you make based on SafeGoer results. SafeGoer is a support tool, not a replacement for personal judgment or professional advice.',
+      },
+      {
+        title: '6. Changes to the Service',
+        body: 'SafeGoer may update, modify, pause, or discontinue parts of the website or service at any time to improve performance, security, or user experience.',
+      },
+      {
+        title: '7. Contact',
+        body: 'For questions about these terms, contact support@safegoer.com.',
+      },
+    ],
+  },
+  deleteData: {
+    eyebrow: 'Data Deletion',
+    title: 'SafeGoer Data Deletion Request',
+    body: 'Users can request deletion of data associated with SafeGoer by contacting our support team.',
+    icon: DatabaseZap,
+    sections: [
+      {
+        title: '1. How to Request Deletion',
+        body: 'To request deletion of data associated with SafeGoer, contact us at support@safegoer.com.',
+      },
+      {
+        title: '2. Information to Include',
+        body: 'Please include your device details or any information needed to identify your request, so we can locate the eligible data connected to it.',
+      },
+      {
+        title: '3. Deletion Timeline',
+        body: 'We will delete eligible data such as notification tokens and support request information within 30 days.',
+      },
+      {
+        title: '4. Limited Retention',
+        body: 'Some information may be retained when required for security, fraud prevention, or legal reasons.',
       },
     ],
   },
@@ -121,7 +169,6 @@ const riskStyles: Record<BlogPost['riskLevel'], string> = {
 
 export function InfoPage({ kind }: InfoPageProps) {
   const page = pages[kind]
-  const Icon = page.icon
 
   return (
     <main className="min-h-screen bg-[#020612] pb-10 pt-28 text-white">
@@ -138,46 +185,57 @@ export function InfoPage({ kind }: InfoPageProps) {
         {kind === 'blog' ? (
           <BlogIndex />
         ) : (
-          <section className="relative mt-7 overflow-hidden rounded-[2rem] border border-[#1D4ED8]/34 bg-[#071126]/90 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.28)] md:p-9">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_15%,rgba(37,99,235,0.26),transparent_34%),radial-gradient(circle_at_88%_20%,rgba(34,197,94,0.1),transparent_28%)]" />
-            <div className="relative grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-              <div>
-                <span className="inline-flex rounded-full border border-[#2563EB]/45 bg-[#08245A]/70 px-5 py-1.5 text-sm font-semibold uppercase tracking-[0.06em] text-[#38BDF8]">
-                  {page.eyebrow}
-                </span>
-                <h1 className="mt-5 max-w-xl text-4xl font-extrabold leading-tight tracking-[-0.055em] md:text-6xl">
-                  {page.title}
-                </h1>
-                <p className="mt-5 max-w-xl text-lg leading-8 text-white/68">
-                  {page.body}
-                </p>
-              </div>
-
-              <div className="rounded-[1.7rem] border border-[#2563EB]/22 bg-[#08152D]/74 p-5">
-                <div className="grid size-16 place-items-center rounded-2xl bg-[#1463FF]/18 text-[#60A5FA]">
-                  <Icon size={34} />
-                </div>
-                <div className="mt-6 grid gap-4">
-                  {page.sections.map((section) => (
-                    <article
-                      key={section.title}
-                      className="rounded-2xl border border-white/10 bg-[#020A1C]/44 p-4"
-                    >
-                      <h2 className="text-lg font-bold text-white">
-                        {section.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-6 text-white/64">
-                        {section.body}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+          <DocumentPage page={page} />
         )}
       </Container>
     </main>
+  )
+}
+
+function DocumentPage({
+  page,
+}: {
+  page:
+    | (typeof pages)['privacy']
+    | (typeof pages)['terms']
+    | (typeof pages)['deleteData']
+}) {
+  const Icon = page.icon
+
+  return (
+    <section className="relative mt-7 overflow-hidden rounded-[2rem] border border-[#1D4ED8]/34 bg-[#071126]/90 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.28)] md:p-9">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(250,204,21,0.12),transparent_28%),radial-gradient(circle_at_92%_15%,rgba(37,99,235,0.16),transparent_30%)]" />
+      <div className="relative mx-auto max-w-4xl">
+        <div className="flex items-start gap-4">
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#FACC15]/12 text-[#FACC15]">
+            <Icon size={30} />
+          </span>
+          <div>
+            <span className="inline-flex rounded-full border border-[#FACC15]/35 bg-[#FACC15]/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.08em] text-[#FACC15]">
+              {page.eyebrow}
+            </span>
+            <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.055em] text-white md:text-5xl">
+              {page.title}
+            </h1>
+            <p className="mt-4 text-base leading-7 text-white/68">
+              {page.body}
+            </p>
+            <p className="mt-3 text-sm text-white/45">Last updated: July 2026</p>
+          </div>
+        </div>
+
+        <div className="mt-8 divide-y divide-white/10 rounded-3xl border border-white/10 bg-[#020A1C]/38">
+          {page.sections.map((section) => (
+            <article key={section.title} className="p-5 md:p-6">
+              <h2 className="text-xl font-bold text-white">{section.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-white/66">
+                {section.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -227,7 +285,7 @@ function BlogCard({
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(37,99,235,0.22),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(34,197,94,0.08),transparent_28%)] opacity-80" />
       <div className="relative">
         <div className="flex items-start justify-between gap-4">
-          <div className="grid size-14 place-items-center rounded-2xl border border-[#2563EB]/24 bg-[#1463FF]/14 text-xl font-extrabold text-[#60A5FA]">
+          <div className="grid size-14 place-items-center rounded-2xl border border-[#FACC15]/26 bg-[#FACC15]/12 text-xl font-extrabold text-[#FACC15]">
             {post.category.charAt(0)}
           </div>
           <span

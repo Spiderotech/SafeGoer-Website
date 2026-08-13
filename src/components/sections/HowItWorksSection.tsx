@@ -87,7 +87,7 @@ function StepCard({
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_12%,rgba(37,99,235,0.22),transparent_34%),radial-gradient(circle_at_78%_72%,rgba(34,197,94,0.08),transparent_30%)]" />
       <div className="relative flex items-start gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#1463FF] text-base font-bold text-white shadow-[0_0_28px_rgba(37,99,235,0.48)]">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#FACC15] text-base font-bold text-black shadow-[0_0_28px_rgba(250,204,21,0.28)]">
           {number}
         </span>
         <div>
@@ -168,7 +168,7 @@ function SubmitPreview() {
           <Link size={15} className="text-[#60A5FA]" />
           https://suspicious.link
         </div>
-        <button className="mt-3 min-h-10 w-full rounded-xl bg-[#1463FF] text-sm font-bold text-white shadow-[0_0_26px_rgba(37,99,235,0.32)]">
+        <button className="mt-3 min-h-10 w-full rounded-xl bg-[#FACC15] text-sm font-bold text-black shadow-[0_0_26px_rgba(250,204,21,0.28)]">
           Analyze
         </button>
       </div>

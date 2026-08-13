@@ -100,7 +100,7 @@ export function SafetyScoreSection() {
               <h3 className="text-xl font-bold text-white md:text-2xl">
                 5 Risk Levels. Instantly Understand What It Means.
               </h3>
-              <div className="mt-5 grid gap-4 md:grid-cols-5">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {riskLevels.map((level) => (
                   <div
                     key={level.title}
@@ -131,7 +131,7 @@ export function SafetyScoreSection() {
 
               <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0B1834]/86 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#174EE7] text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#FACC15] text-black">
                     <Lightbulb size={20} />
                   </span>
                   <p className="max-w-md text-sm font-semibold leading-6 text-white md:text-base">
